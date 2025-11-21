@@ -37,3 +37,14 @@ RUN conda install -y ipython tensorflow-gpu=1.14.0 keras=2.3.1
 RUN git clone https://github.com/divamgupta/image-segmentation-keras.git
 WORKDIR /image-segmentation-keras
 RUN python setup.py install
+
+# Copy keypoint regression files (for development/testing)
+COPY keras_segmentation/keypoint_*.py /image-segmentation-keras/keras_segmentation/
+COPY keras_segmentation/data_utils/keypoint_data_loader.py /image-segmentation-keras/keras_segmentation/data_utils/
+COPY keras_segmentation/models/keypoint_models.py /image-segmentation-keras/keras_segmentation/models/
+COPY example_keypoint_regression.py /image-segmentation-keras/
+COPY test_keypoint_regression.py /image-segmentation-keras/
+COPY KEYPOINT_REGRESSION_README.md /image-segmentation-keras/
+
+# Install additional dependencies for keypoint functionality
+RUN pip install matplotlib scikit-learn

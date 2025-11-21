@@ -19,9 +19,57 @@ To run the image:
 
     $ docker run --gpus all -it isk
 
+## Keypoint Regression Support
+
+This Docker container includes keypoint regression functionality for pose estimation and landmark detection. The container comes pre-installed with:
+
+- Keypoint regression models (U-Net variants optimized for keypoints)
+- Training scripts for keypoint datasets
+- Prediction tools with sub-pixel coordinate extraction
+- Example scripts and test suites
+
+### Testing Keypoint Regression
+
+After starting the container, you can test the keypoint regression functionality:
+
+```bash
+# Run the comprehensive test suite
+python test_keypoint_regression.py
+
+# Run the keypoint regression example
+python example_keypoint_regression.py
+
+# Run unit tests for keypoint functionality
+python -m unittest discover test/unit -k keypoint
+```
+
+### Keypoint Regression Example
+
+```bash
+# Inside the container
+cd /image-segmentation-keras
+
+# Run the keypoint regression example
+python example_keypoint_regression.py
+```
+
+This will:
+1. Generate synthetic keypoint data
+2. Train a keypoint regression model
+3. Make predictions and extract coordinates
+4. Visualize results
+
+## Data Volume Mounting
+
 If you want to train with a dataset on your local machine, or make inference on images or videos, mount a volume to share this data with the docker container:
 
     $ docker run --gpus all -v /path/to/data/folder:/image-segmentation-keras/share -it isk
+
+For keypoint regression, your data folder should contain:
+- `images/` - RGB images (JPG/PNG)
+- `heatmaps/` - Keypoint heatmaps (NumPy arrays or images)
+
+## Graphical Interface
 
 If graphical interface is needed, to show results, like `predict_video --display`, first let docker to use system interface. In your local host, type this line once:
 

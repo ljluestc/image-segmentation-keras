@@ -2,6 +2,7 @@ from . import pspnet
 from . import unet
 from . import segnet
 from . import fcn
+from . import keypoint_models
 model_from_name = {}
 
 
@@ -40,3 +41,10 @@ model_from_name["segnet"] = segnet.segnet
 model_from_name["vgg_segnet"] = segnet.vgg_segnet
 model_from_name["resnet50_segnet"] = segnet.resnet50_segnet
 model_from_name["mobilenet_segnet"] = segnet.mobilenet_segnet
+
+# Keypoint regression models
+model_from_name["keypoint_unet_mini"] = keypoint_models.keypoint_unet_mini
+model_from_name["keypoint_unet"] = keypoint_models.keypoint_unet
+model_from_name["keypoint_vgg_unet"] = keypoint_models.keypoint_vgg_unet
+model_from_name["keypoint_resnet50_unet"] = keypoint_models.keypoint_resnet50_unet
+model_from_name["keypoint_mobilenet_unet"] = keypoint_models.keypoint_mobilenet_unet
